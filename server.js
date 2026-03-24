@@ -18,8 +18,12 @@ const authRoutes = require('./routes/auth');
 const vacantesRoutes = require('./routes/vacantes');
 const postulacionesRoutes = require('./routes/postulaciones');
 const candidatosRoutes = require('./routes/candidatos');
-
 const app = express();
+
+// --- INICIO DE CÓDIGO NUEVO (CORS) ---
+const cors = require('cors');
+app.use(cors({ origin: '*' }));
+// --- FIN DE CÓDIGO NUEVO ---
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
