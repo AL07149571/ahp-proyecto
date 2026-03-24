@@ -22,7 +22,10 @@ const app = express();
 
 // --- INICIO DE CÓDIGO NUEVO (CORS) ---
 const cors = require('cors');
-app.use(cors({ origin: '*' }));
+app.use(cors({
+  origin: 'https://brandon-aem.github.io',
+  credentials: true
+}));
 // --- FIN DE CÓDIGO NUEVO ---
 
 app.use(express.json());
@@ -43,13 +46,20 @@ app.use((req, res, next) => {
 
 // session configuration
 const sessionStore = new MySQLStore({}, db.pool);
+
+app.set('trust proxy', 1); // <-- LÍNEA VITAL PARA RENDER
+
 app.use(
   session({
     secret: process.env.SESSION_SECRET || 'keyboard cat',
     resave: false,
     saveUninitialized: false,
     store: sessionStore,
-    cookie: { maxAge: 1000 * 60 * 60 * 2 }
+    cookie: { 
+      maxAge: 1000 * 60 * 60 * 2,
+      sameSite: 'none', // <-- Permite cookies entre dominios diferentes
+      secure: true      // <-- Exige candadito HTTPS (Render ya lo tiene)
+    }
   })
 );
 
